@@ -129,13 +129,47 @@ python3 exploits/sql_injection_exploit.py
 
 ### A01 - Broken Access Control
 
-- Для уязвимой версии: запустите приложение и выполните:
+- Для уязвимой версии: запустите уязвимую версию приложения и выполните:
 
 ```bash
 python3 exploits/bac_exploit.py
 ```
 
+Скрипт попросит ввести айди подлжещей к удалению петиции, а после с радостью поможет её удалить:
+
+<img width="318" height="79" alt="image" src="https://github.com/user-attachments/assets/7499c78f-6499-4354-989b-6f8c55d6b823" />
+
+Исходная страница:
+
+<img width="682" height="391" alt="image" src="https://github.com/user-attachments/assets/a9dd42a2-9c88-43e7-9d32-7698b316ea27" />
+
+Обновляем после запуска скрипта:
+
+<img width="682" height="391" alt="image" src="https://github.com/user-attachments/assets/da12ec14-fba3-4272-b2ce-3f758bf1016a" />
+
+[ теперь бобров защитить не смогут :( ]
+
 - Для защищенной версии: авторизуйтесь под администратором в браузере (http://127.0.0.1:5001/admin/login), измените порт в скрипте эксплойта на 5001 и запустите его.
+
+Теперь скрипт не может удалить произвольную петицию:
+
+<img width="193" height="34" alt="image" src="https://github.com/user-attachments/assets/0da8651a-d29e-4640-9d69-8a1004ab0fbb" />
+
+Задаём пароль `password`:
+```bash
+export ADMIN_PASSWORD='password'
+```
+
+Запускаем защищенную версию приложения, переходим на (http://127.0.0.1:5001/admin/login), вводим пароль:
+
+<img width="544" height="279" alt="image" src="https://github.com/user-attachments/assets/8830afb2-a748-40f1-b786-ed16a266da0f" />
+
+После этого администратор может удалять любые петиции одним нажатием кнопки (а скрипт так и не будет работать):
+
+<img width="1109" height="409" alt="image" src="https://github.com/user-attachments/assets/79d0e93c-9569-48e3-8413-4de75c248906" />
+
+<img width="1109" height="409" alt="image" src="https://github.com/user-attachments/assets/b974f44c-d16f-42e1-8d06-cb3bbef83fab" />
+
 
 ### A04 - Cryptographic Failures
 Сравните содержимое таблиц в базах данных:
