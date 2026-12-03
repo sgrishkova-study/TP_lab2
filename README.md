@@ -115,6 +115,17 @@ python3 encrypt_signatures.py
 ```bash
 python3 exploits/sql_injection_exploit.py
 ```
+Проэксплоитить эту уязвимость можно и из окна поиска петиций. Запустите `vulnerable_web.py`, перейдите на вкладку поиска, и в строке поиска наберите:
+```
+%' AND 1=0 UNION SELECT 0, '', name || ' - ' || email, '' FROM signatures -- 
+```
+Тогда эта прекрасная страница выдаст имя, фамилию и почту (вымышленные!) пользователей!
+
+<img width="515" height="573" alt="image" src="https://github.com/user-attachments/assets/c11ea967-587a-4f89-ac80-ae49b7025986" />
+
+Тогда как `web.py` просто сообщит об отсутствии петиций с таким названием:
+
+<img width="568" height="312" alt="image" src="https://github.com/user-attachments/assets/8129925b-0d83-4324-832a-ba09b7cfe20f" />
 
 ### A01 - Broken Access Control
 
