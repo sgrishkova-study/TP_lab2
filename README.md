@@ -170,12 +170,15 @@ export ADMIN_PASSWORD='password'
 
 <img width="1109" height="409" alt="image" src="https://github.com/user-attachments/assets/b974f44c-d16f-42e1-8d06-cb3bbef83fab" />
 
-
 ### A04 - Cryptographic Failures
 Сравните содержимое таблиц в базах данных:
-
 - database.db — открытый текст;
 - secure_database.db — зашифрованные данные.
+
+Можно привести пример с помощью вышеописанной SQL-Injection уязвимости. Если использовать в уязвимой версии приложения зашифрованноую базу данных, то даже если злоумышленник сможет получить информацию из базы данных, то все, что он получит - набор случайных символов (предполагая, что ключ защищен и злоумышленника нет возможности расшифровать данные):
+
+<img width="526" height="585" alt="image" src="https://github.com/user-attachments/assets/4f01e349-af73-4237-a64e-db3e611be730" />
+
 
 ## Diff-файлы
 
